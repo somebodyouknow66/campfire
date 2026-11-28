@@ -1,0 +1,17 @@
+extends CanvasLayer
+var health = 100.0
+
+@onready var health_bar: ProgressBar = $Panel/HealthBar
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	health -= 0.1 * delta
+	health = max(health, 0.0)
+	
+	health_bar.value = snappedf(health, 0.1)
+ 

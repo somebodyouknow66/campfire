@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bkb5fl3w5p8vu"]
+
+[ext_resource type="FontFile" uid="uid://dmfbcknud6ex8" path="res://Bytesized-Regular.ttf" id="1_5e2k1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fx7bn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_bottom = 6
+border_color = Color(0.94525105, 0.7820634, 0.2823021, 1)
+border_blend = true
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00b3e"]
+bg_color = Color(0.9607843, 0.2, 0.30980393, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Health" type="Panel" unique_id=639268504]
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 271.0
+offset_bottom = 86.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fx7bn")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2008028076]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = -10.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_5e2k1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/fill = SubResource("StyleBoxFlat_00b3e")
+value = 64.0
+
+[node name="Label" type="Label" parent="." unique_id=1093598197]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -29.0
+offset_right = -10.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_5e2k1")
+theme_override_font_sizes/font_size = 17
+text = "Health"
+horizontal_alignment = 1
+vertical_alignment = 1

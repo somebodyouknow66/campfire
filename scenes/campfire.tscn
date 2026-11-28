@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dw0nknaptj21s"]
+
+[ext_resource type="Script" uid="uid://c4w34irjt6wuh" path="res://campfire.gd" id="1_yfrnb"]
+[ext_resource type="Texture2D" uid="uid://c5co4pfymhg8o" path="res://assets/Sprite-sheet-campfire.png" id="2_8pk5p"]
+[ext_resource type="FontFile" uid="uid://dmfbcknud6ex8" path="res://Bytesized-Regular.ttf" id="3_m6xh0"]
+
+[sub_resource type="Gradient" id="Gradient_dogqd"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6gfmi"]
+gradient = SubResource("Gradient_dogqd")
+height = 61
+fill = 1
+fill_from = Vector2(0.510101, 0.53518796)
+fill_to = Vector2(0, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mycd"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(0, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_272bh"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(640, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(1280, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kek77"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(1920, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c57u"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(2560, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efxa6"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(3200, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg77c"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(3840, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycdy4"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(4480, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(5120, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(5760, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
+atlas = ExtResource("2_8pk5p")
+region = Rect2(6400, 0, 640, 640)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fx7bn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mycd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_272bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vw27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kek77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c57u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efxa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dg77c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycdy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w48qg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vivmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cqfq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fx7bn"]
+radius = 25.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0.6, 0.6, 0.6, 0.7254902)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h5rmr"]
+bg_color = Color(0.9490196, 0.5176471, 0, 0.84313726)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Campfire" type="Area2D" unique_id=742226791]
+script = ExtResource("1_yfrnb")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1236579392]
+position = Vector2(637.5, 254)
+scale = Vector2(1.2189134, 1.2702775)
+energy = 0.41
+texture = SubResource("GradientTexture2D_6gfmi")
+texture_scale = 1.91
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=349613026]
+position = Vector2(638.99994, 256.99997)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+frame_progress = 0.026097646
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=350514526]
+position = Vector2(641, 272)
+shape = SubResource("CircleShape2D_fx7bn")
+
+[node name="CampfireIntensity" type="ProgressBar" parent="." unique_id=726695358]
+offset_left = 600.0
+offset_top = 186.0
+offset_right = 668.0
+offset_bottom = 204.0
+theme_override_fonts/font = ExtResource("3_m6xh0")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/background = SubResource("StyleBoxFlat_7mycd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h5rmr")
+value = 100.0

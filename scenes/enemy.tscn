@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cd6g51prkp71w"]
+
+[ext_resource type="Texture2D" uid="uid://dw1hjlotxyqx5" path="res://Eris Esra's Character Template 4.1/16x32/16x32 Idle-Sheet.png" id="1_7k104"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gyqm"]
+atlas = ExtResource("1_7k104")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qi2p4"]
+atlas = ExtResource("1_7k104")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iifgy"]
+atlas = ExtResource("1_7k104")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epg4t"]
+atlas = ExtResource("1_7k104")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fx7bn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gyqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qi2p4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iifgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epg4t")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6gfmi"]
+size = Vector2(20, 48)
+
+[node name="enemy" type="CharacterBody2D" unique_id=1952205704]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=607943489]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1884864971]
+position = Vector2(1, 6)
+shape = SubResource("RectangleShape2D_6gfmi")
+debug_color = Color(0.99619883, 0, 0.19988388, 0.41960785)
