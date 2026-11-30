@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw0nknaptj21s"]
 
 [ext_resource type="Script" uid="uid://c4w34irjt6wuh" path="res://campfire.gd" id="1_yfrnb"]
-[ext_resource type="Texture2D" uid="uid://c5co4pfymhg8o" path="res://assets/Sprite-sheet-campfire.png" id="2_8pk5p"]
+[ext_resource type="Texture2D" uid="uid://crtbighrcuwou" path="res://assets/campfire (2).png" id="2_yfrnb"]
 [ext_resource type="FontFile" uid="uid://dmfbcknud6ex8" path="res://Bytesized-Regular.ttf" id="3_m6xh0"]
 
 [sub_resource type="Gradient" id="Gradient_dogqd"]
@@ -14,85 +14,92 @@ fill = 1
 fill_from = Vector2(0.510101, 0.53518796)
 fill_to = Vector2(0, 0.5)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7mycd"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(0, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pk5p"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_272bh"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(640, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6xh0"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(1280, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_1v5ef"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kek77"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(1920, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_63vhv"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4c57u"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(2560, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2pjx"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(128, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_efxa6"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(3200, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_te7ig"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(160, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dg77c"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(3840, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_0f1eb"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(192, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ycdy4"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(4480, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbayf"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(224, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(5120, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_73d8c"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(256, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(5760, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdo0i"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(288, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
-atlas = ExtResource("2_8pk5p")
-region = Rect2(6400, 0, 640, 640)
+[sub_resource type="AtlasTexture" id="AtlasTexture_03221"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(320, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_fx7bn"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ravfa"]
+atlas = ExtResource("2_yfrnb")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_73d8c"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7mycd")
+"texture": SubResource("AtlasTexture_8pk5p")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_272bh")
+"texture": SubResource("AtlasTexture_m6xh0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5vw27")
+"texture": SubResource("AtlasTexture_1v5ef")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kek77")
+"texture": SubResource("AtlasTexture_63vhv")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4c57u")
+"texture": SubResource("AtlasTexture_w2pjx")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_efxa6")
+"texture": SubResource("AtlasTexture_te7ig")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dg77c")
+"texture": SubResource("AtlasTexture_0f1eb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ycdy4")
+"texture": SubResource("AtlasTexture_sbayf")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_w48qg")
+"texture": SubResource("AtlasTexture_73d8c")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vivmo")
+"texture": SubResource("AtlasTexture_tdo0i")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2cqfq")
+"texture": SubResource("AtlasTexture_03221")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ravfa")
 }],
 "loop": 1,
 "name": &"default",
@@ -100,7 +107,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fx7bn"]
-radius = 25.0
+radius = 22.561028
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
 bg_color = Color(0.6, 0.6, 0.6, 0.7254902)
@@ -123,23 +130,24 @@ texture = SubResource("GradientTexture2D_6gfmi")
 texture_scale = 1.91
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=349613026]
+texture_filter = 1
 position = Vector2(638.99994, 256.99997)
-scale = Vector2(0.2, 0.2)
-sprite_frames = SubResource("SpriteFrames_fx7bn")
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_73d8c")
 autoplay = "default"
-frame_progress = 0.026097646
+frame_progress = 0.9019737
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=350514526]
-position = Vector2(641, 272)
+position = Vector2(638, 261)
 shape = SubResource("CircleShape2D_fx7bn")
 
 [node name="CampfireIntensity" type="ProgressBar" parent="." unique_id=726695358]
-offset_left = 600.0
-offset_top = 186.0
-offset_right = 668.0
-offset_bottom = 204.0
+offset_left = 616.0
+offset_top = 213.0
+offset_right = 663.0
+offset_bottom = 230.0
 theme_override_fonts/font = ExtResource("3_m6xh0")
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 9
 theme_override_styles/background = SubResource("StyleBoxFlat_7mycd")
 theme_override_styles/fill = SubResource("StyleBoxFlat_h5rmr")
 value = 100.0

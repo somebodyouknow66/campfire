@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://dmfbcknud6ex8" path="res://Bytesized-Regular.ttf" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cd6g51prkp71w" path="res://scenes/enemy.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://ds6lrxegrlhxa" path="res://scenes/friend.tscn" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://ckm5t1l0jym07" path="res://scenes/cow.tscn" id="11_efxa6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l273x"]
 shader = ExtResource("1_7mycd")
@@ -313,10 +314,13 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[node name="Node2D" type="Node2D" unique_id=1325434268]
+[node name="Node2D" type="Node2D" unique_id=1325434268 node_paths=PackedStringArray("spawn_points")]
 material = SubResource("ShaderMaterial_l273x")
 use_parent_material = true
 script = ExtResource("2_kek77")
+enemy = ExtResource("7_272bh")
+friend = ExtResource("8_5vw27")
+spawn_points = [NodePath("EnemySpawn"), NodePath("EnemySpawn2"), NodePath("EnemySpawn3")]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=628690136]
 scale = Vector2(2, 2)
@@ -324,9 +328,13 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAI
 tile_set = SubResource("TileSet_fx7bn")
 
 [node name="Campfire" parent="." unique_id=742226791 instance=ExtResource("3_272bh")]
-position = Vector2(22, 19)
+position = Vector2(23, 18)
 
 [node name="Player" parent="." unique_id=1105594685 instance=ExtResource("2_0xm2m")]
+position = Vector2(454, 36)
+
+[node name="cow" parent="." unique_id=851760536 instance=ExtResource("11_efxa6")]
+position = Vector2(662, 330)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1225621262]
 script = ExtResource("3_1bvp3")
@@ -370,8 +378,15 @@ text = "Health"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="enemy" parent="." unique_id=1952205704 instance=ExtResource("7_272bh")]
-position = Vector2(702, 232)
+[node name="EnemySpawn" type="Marker2D" parent="." unique_id=274520994]
+position = Vector2(1038, 46)
 
-[node name="friend" parent="." unique_id=1069092711 instance=ExtResource("8_5vw27")]
-position = Vector2(627, 298)
+[node name="EnemySpawn2" type="Marker2D" parent="." unique_id=690930973]
+position = Vector2(1084, 598)
+
+[node name="EnemySpawn3" type="Marker2D" parent="." unique_id=747390044]
+position = Vector2(47, 588)
+
+[node name="Timer" type="Timer" parent="." unique_id=1372781785]
+wait_time = 0.5
+autostart = true
