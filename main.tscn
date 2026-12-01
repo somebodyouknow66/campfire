@@ -314,6 +314,11 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6gfmi"]
+vertices = PackedVector2Array(1142.9297, 9.9921875, 1139.0625, 627.0078, 8.0390625, 628.97656, 10.953125, 9)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-30, -31, -29, 668, 1182, 670, 1182, -31)])
+
 [node name="Node2D" type="Node2D" unique_id=1325434268 node_paths=PackedStringArray("spawn_points")]
 material = SubResource("ShaderMaterial_l273x")
 use_parent_material = true
@@ -390,3 +395,11 @@ position = Vector2(47, 588)
 [node name="Timer" type="Timer" parent="." unique_id=1372781785]
 wait_time = 0.5
 autostart = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1633129008]
+visible = false
+position = Vector2(-4, 7)
+navigation_polygon = SubResource("NavigationPolygon_6gfmi")
+
+[node name="enemy" parent="." unique_id=1952205704 instance=ExtResource("7_272bh")]
+position = Vector2(156, 432)
