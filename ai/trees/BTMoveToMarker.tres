@@ -1,0 +1,19 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://k273hhktopsg"]
+
+[ext_resource type="Script" uid="uid://fq03ihkskusb" path="res://ai/tasks/move_to_marker.gd" id="1_rk12q"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_xg4tt"]
+
+[sub_resource type="BTAction" id="BTAction_g8rx6"]
+script = ExtResource("1_rk12q")
+marker_path = NodePath("Marker")
+
+[sub_resource type="BTWait" id="BTWait_xd7e8"]
+duration = 2.0
+
+[sub_resource type="BTSelector" id="BTSelector_rk12q"]
+children = [SubResource("BTAction_g8rx6"), SubResource("BTWait_xd7e8")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_xg4tt")
+root_task = SubResource("BTSelector_rk12q")

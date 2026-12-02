@@ -120,6 +120,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
 [node name="Campfire" type="Area2D" unique_id=742226791]
+position = Vector2(3, 6)
 script = ExtResource("1_yfrnb")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1236579392]
@@ -151,6 +152,3 @@ theme_override_font_sizes/font_size = 9
 theme_override_styles/background = SubResource("StyleBoxFlat_7mycd")
 theme_override_styles/fill = SubResource("StyleBoxFlat_h5rmr")
 value = 100.0
-
-[node name="Marker2D" type="Marker2D" parent="." unique_id=1781973098]
-position = Vector2(705, 261)
