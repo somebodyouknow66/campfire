@@ -1,7 +1,7 @@
 extends BTAction
 
 @export var marker_path: NodePath
-
+@export var target_position: Vector2
 func _enter() -> void:
 	var marker = scene_root.get_node_or_null(marker_path)
 	print("sakhi")
@@ -9,7 +9,7 @@ func _enter() -> void:
 	if marker == null: 
 		return 
 		
-	agent.move_to(marker.global_position)
+	agent.move_to(target_position)
 	print("Target position: ", marker.global_position)
 
 	

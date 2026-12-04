@@ -9,9 +9,7 @@
 [ext_resource type="FontFile" uid="uid://dmfbcknud6ex8" path="res://Bytesized-Regular.ttf" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cd6g51prkp71w" path="res://scenes/enemy.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://ds6lrxegrlhxa" path="res://scenes/friend.tscn" id="8_5vw27"]
-[ext_resource type="Script" uid="uid://p227o5fs61r" path="res://scenes/enemy.gd" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://ckm5t1l0jym07" path="res://scenes/cow.tscn" id="11_efxa6"]
-[ext_resource type="BehaviorTree" uid="uid://k273hhktopsg" path="res://ai/trees/BTMoveToMarker.tres" id="11_ycdy4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l273x"]
 shader = ExtResource("1_7mycd")
@@ -321,8 +319,6 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="BlackboardPlan" id="BlackboardPlan_w48qg"]
-
 [node name="Node2D" type="Node2D" unique_id=1325434268 node_paths=PackedStringArray("spawn_points")]
 material = SubResource("ShaderMaterial_l273x")
 use_parent_material = true
@@ -337,11 +333,12 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAI
 tile_set = SubResource("TileSet_fx7bn")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1190426742]
+visible = false
 position = Vector2(1, 2)
 navigation_polygon = SubResource("NavigationPolygon_fx7bn")
 
 [node name="Player" parent="." unique_id=1105594685 instance=ExtResource("2_0xm2m")]
-position = Vector2(459, 47)
+position = Vector2(437, 41)
 
 [node name="cow" parent="." unique_id=851760536 instance=ExtResource("11_efxa6")]
 position = Vector2(662, 330)
@@ -389,7 +386,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="EnemySpawn" type="Marker2D" parent="." unique_id=274520994]
-position = Vector2(1038, 46)
+position = Vector2(1089, 52)
 
 [node name="EnemySpawn2" type="Marker2D" parent="." unique_id=690930973]
 position = Vector2(1084, 598)
@@ -401,17 +398,8 @@ position = Vector2(47, 588)
 wait_time = 0.5
 autostart = true
 
-[node name="enemy" parent="." unique_id=1952205704 instance=ExtResource("7_272bh")]
-position = Vector2(156, 432)
-script = ExtResource("11_dg77c")
-marker = NodePath("../Marker")
-
-[node name="BTPlayer" type="BTPlayer" parent="enemy" unique_id=1419502955]
-behavior_tree = ExtResource("11_ycdy4")
-blackboard_plan = SubResource("BlackboardPlan_w48qg")
-
 [node name="Marker" type="Marker2D" parent="." unique_id=2017204557]
-position = Vector2(709, 270)
+position = Vector2(506, 273)
 
 [node name="Campfire" parent="." unique_id=742226791 instance=ExtResource("3_272bh")]
-position = Vector2(28, 18)
+position = Vector2(28, 17)
