@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://g745niuxiu7w" path="res://assets/16x32 Idle (1) (1).png" id="3_xwavj"]
 [ext_resource type="BehaviorTree" uid="uid://k273hhktopsg" path="res://ai/trees/BTMoveToMarker.tres" id="4_5uy6h"]
 [ext_resource type="Texture2D" uid="uid://blr87g6j1fx3w" path="res://assets/Running (1).png" id="4_c4w8v"]
+[ext_resource type="FontFile" uid="uid://dmfbcknud6ex8" path="res://Bytesized-Regular.ttf" id="6_xwavj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
 atlas = ExtResource("2_c4w8v")
@@ -250,7 +251,10 @@ size = Vector2(20, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fx7bn"]
 size = Vector2(84, 84)
 
-[node name="enemy" type="CharacterBody2D" unique_id=1952205704]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fx7bn"]
+bg_color = Color(0.3482221, 0.62135625, 0.87847185, 1)
+
+[node name="enemy" type="CharacterBody2D" unique_id=1952205704 groups=["enemy"]]
 position = Vector2(-1, 1)
 script = ExtResource("1_4ra3w")
 marker = NodePath("CampfireIdle")
@@ -285,6 +289,16 @@ shape = SubResource("RectangleShape2D_fx7bn")
 
 [node name="SpeechBubble" type="Marker2D" parent="." unique_id=1800919345]
 position = Vector2(31, 1)
+
+[node name="TrustBar" type="ProgressBar" parent="." unique_id=1060186545 groups=["enemy"]]
+offset_left = -11.0
+offset_top = -29.0
+offset_right = 24.0
+offset_bottom = -19.0
+theme_override_fonts/font = ExtResource("6_xwavj")
+theme_override_styles/background = SubResource("StyleBoxFlat_fx7bn")
+value = 100.0
+show_percentage = false
 
 [connection signal="body_entered" from="SpeechDetection" to="." method="_on_speech_detection_body_entered"]
 [connection signal="body_exited" from="SpeechDetection" to="." method="_on_speech_detection_body_exited"]

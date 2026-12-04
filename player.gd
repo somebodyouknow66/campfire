@@ -2,6 +2,7 @@ extends CharacterBody2D
 @onready var health_bar: ProgressBar = $"../UI/Panel/HealthBar"
 @onready var character: AnimatedSprite2D = $AnimatedSprite2D
 
+
 var last_direction = "front" # so animations can stay in sync 
 var speed = 400  # speed in pixels/sec
 
@@ -54,3 +55,17 @@ func _physics_process(delta):
 		queue_free()
 		
 	move_and_slide()
+
+
+func _on_trust_view_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		body.set_in_player_view(true)
+		print("trusting")
+		
+	
+
+
+func _on_trust_view_body_exited(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		body.set_in_player_view(false)
+		print("debuggin like srsly some nonsense for debugging sakes")

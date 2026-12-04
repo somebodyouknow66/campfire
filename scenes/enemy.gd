@@ -4,6 +4,11 @@ extends CharacterBody2D
 @export var marker: NodePath
 @onready var agent: NavigationAgent2D = $NavigationAgent2D
 @onready var character: AnimatedSprite2D = $AnimatedSprite2D
+@onready var trust_bar: ProgressBar = $TrustBar
+
+@export var trust: float = 100.0 
+@export var trust_loss: float = 5.0
+var in_player_view: bool = false
 
 var moving: bool = false
 var last_direction: String = "front"
@@ -95,9 +100,20 @@ func _on_speech_detection_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_interactable = false
 
+func set_in_player_view(view: bool) -> void:
+	in_player_view = view 
+	
+
 		
 func _process(delta: float) -> void:
 	if player_interactable and Input.is_action_just_pressed("speech"):
 		print("ahhh")
 		var layout = Dialogic.start("enemy_speech")
 		layout.register_character(load("res://characters/enemy.dch"), $SpeechBubble )
+	trust_bar.value = trust
+	if in_player_view:
+		trust -= trust_loss * delta
+	if trust <= 0.0:
+		print("trust broken dammit")
+		queue_free()
+	

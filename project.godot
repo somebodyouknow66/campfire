@@ -25,6 +25,7 @@ directories/dch_directory={
 "enemy": "res://characters/enemy.dch"
 }
 directories/dtl_directory={
+"death": "res://timelines/death.dtl",
 "enemy_speech": "res://timelines/enemy_speech.dtl",
 "timeline1": "res://timelines/timeline1.dtl"
 }
@@ -32,7 +33,7 @@ layout/style_directory={
 "": "res://timelines/enemy_speech.tres",
 "enemy_speech": "res://timelines/enemy_speech.tres"
 }
-layout/style_list=["res://timelines/enemy_speech.tres"]
+layout/style_list=["res://timelines/enemy_speech.tres", ""]
 layout/default_style="res://timelines/enemy_speech.tres"
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
@@ -86,6 +87,7 @@ enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/godo
 [global_group]
 
 player=""
+enemy=""
 
 [input]
 
