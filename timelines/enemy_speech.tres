@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://byf0wj45n1vba"]
+
+[ext_resource type="PackedScene" uid="uid://syki6k0e6aac" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_TextBubble/text_bubble_base.tscn" id="1_ywol8"]
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_v1h6i"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="3_uuvgx"]
+[ext_resource type="PackedScene" uid="uid://d2it0xiap3gnt" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Textbubble/text_bubble_layer.tscn" id="4_2yrbr"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="5_16626"]
+
+[sub_resource type="Resource" id="Resource_bcvl2"]
+script = ExtResource("2_v1h6i")
+scene = ExtResource("1_ywol8")
+
+[sub_resource type="Resource" id="Resource_ube4h"]
+script = ExtResource("2_v1h6i")
+scene = ExtResource("3_uuvgx")
+
+[sub_resource type="Resource" id="Resource_w5psb"]
+script = ExtResource("2_v1h6i")
+scene = ExtResource("4_2yrbr")
+overrides = {
+"normal_font": "\"res://Bytesized-Regular.ttf\""
+}
+
+[resource]
+script = ExtResource("5_16626")
+name = "enemy_speech"
+layer_list = Array[String](["10", "11"])
+layer_info = {
+"": SubResource("Resource_bcvl2"),
+"10": SubResource("Resource_ube4h"),
+"11": SubResource("Resource_w5psb")
+}
+metadata/_latest_layer = "11"

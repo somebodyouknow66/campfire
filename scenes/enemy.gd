@@ -7,6 +7,7 @@ extends CharacterBody2D
 
 var moving: bool = false
 var last_direction: String = "front"
+var player_interactable = false
 
 func move_to(target: Vector2) -> void:
 	agent.target_position = target
@@ -18,7 +19,6 @@ func stop_moving() -> void:
 	
 	update_animation(Vector2.ZERO)
 	
-	move_and_slide()
 	
 	
 func _physics_process(delta: float) -> void:
@@ -83,3 +83,21 @@ func update_animation(direction: Vector2) -> void:
 				character.play("idle_side")
 		
 	
+	
+
+func _on_speech_detection_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		player_interactable = true
+		print("stupid")
+
+
+func _on_speech_detection_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		player_interactable = false
+
+		
+func _process(delta: float) -> void:
+	if player_interactable and Input.is_action_just_pressed("speech"):
+		print("ahhh")
+		var layout = Dialogic.start("enemy_speech")
+		layout.register_character(load("res://characters/enemy.dch"), $SpeechBubble )

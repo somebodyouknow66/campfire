@@ -234,9 +234,9 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(20, 44)
+size = Vector2(16, 40)
 
-[node name="Player" type="CharacterBody2D" unique_id=1105594685]
+[node name="Player" type="CharacterBody2D" unique_id=1105594685 groups=["player"]]
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1412112655]
@@ -248,7 +248,7 @@ animation = &"running_front"
 autoplay = "idle_front"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=898611700]
-position = Vector2(162, 224)
+position = Vector2(162, 216)
 shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1311215495]

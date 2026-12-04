@@ -247,6 +247,9 @@ size = Vector2(20, 48)
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_c4w8v"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fx7bn"]
+size = Vector2(84, 84)
+
 [node name="enemy" type="CharacterBody2D" unique_id=1952205704]
 position = Vector2(-1, 1)
 script = ExtResource("1_4ra3w")
@@ -273,3 +276,15 @@ position = Vector2(616, 304)
 [node name="BTPlayer" type="BTPlayer" parent="." unique_id=1766175779]
 behavior_tree = ExtResource("4_5uy6h")
 blackboard_plan = SubResource("BlackboardPlan_c4w8v")
+
+[node name="SpeechDetection" type="Area2D" parent="." unique_id=1265813017]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpeechDetection" unique_id=753453035]
+position = Vector2(7, 32)
+shape = SubResource("RectangleShape2D_fx7bn")
+
+[node name="SpeechBubble" type="Marker2D" parent="." unique_id=1800919345]
+position = Vector2(31, 1)
+
+[connection signal="body_entered" from="SpeechDetection" to="." method="_on_speech_detection_body_entered"]
+[connection signal="body_exited" from="SpeechDetection" to="." method="_on_speech_detection_body_exited"]
