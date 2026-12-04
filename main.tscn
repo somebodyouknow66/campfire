@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://dmfbcknud6ex8" path="res://Bytesized-Regular.ttf" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cd6g51prkp71w" path="res://scenes/enemy.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://ds6lrxegrlhxa" path="res://scenes/friend.tscn" id="8_5vw27"]
+[ext_resource type="Texture2D" uid="uid://lvc15y854cs1" path="res://assets/tree.png" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://ckm5t1l0jym07" path="res://scenes/cow.tscn" id="11_efxa6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l273x"]
@@ -319,6 +320,49 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycdy4"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yaehf"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fx7bn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycdy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w48qg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vivmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cqfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yaehf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
 [node name="Node2D" type="Node2D" unique_id=1325434268 node_paths=PackedStringArray("spawn_points")]
 material = SubResource("ShaderMaterial_l273x")
 use_parent_material = true
@@ -403,3 +447,137 @@ position = Vector2(506, 273)
 
 [node name="Campfire" parent="." unique_id=742226791 instance=ExtResource("3_272bh")]
 position = Vector2(28, 17)
+
+[node name="Trees" type="Node2D" parent="." unique_id=539599568]
+
+[node name="Tree" type="AnimatedSprite2D" parent="Trees" unique_id=643626954]
+position = Vector2(479, 276)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree2" type="AnimatedSprite2D" parent="Trees" unique_id=1164112661]
+position = Vector2(157, 556)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree3" type="AnimatedSprite2D" parent="Trees" unique_id=825672822]
+position = Vector2(107, 193)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree4" type="AnimatedSprite2D" parent="Trees" unique_id=700388088]
+position = Vector2(775, 529)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree5" type="AnimatedSprite2D" parent="Trees" unique_id=1745817664]
+position = Vector2(1025, 326)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree6" type="AnimatedSprite2D" parent="Trees" unique_id=100688752]
+position = Vector2(1070, 198)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree7" type="AnimatedSprite2D" parent="Trees" unique_id=1449988525]
+position = Vector2(268, 346)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree8" type="AnimatedSprite2D" parent="Trees" unique_id=1193726691]
+position = Vector2(875.00006, 446)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree9" type="AnimatedSprite2D" parent="Trees" unique_id=1050106923]
+position = Vector2(1090, 438)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree10" type="AnimatedSprite2D" parent="Trees" unique_id=6880981]
+position = Vector2(1029, 549)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree11" type="AnimatedSprite2D" parent="Trees" unique_id=1911156232]
+position = Vector2(309, 489.00003)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree12" type="AnimatedSprite2D" parent="Trees" unique_id=1400486963]
+position = Vector2(895, 99)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree13" type="AnimatedSprite2D" parent="Trees" unique_id=1715419714]
+position = Vector2(361, 102)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree14" type="AnimatedSprite2D" parent="Trees" unique_id=107545015]
+position = Vector2(729, 83)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree15" type="AnimatedSprite2D" parent="Trees" unique_id=1172190819]
+position = Vector2(526, 79)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree16" type="AnimatedSprite2D" parent="Trees" unique_id=711490346]
+position = Vector2(987, 449)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree17" type="AnimatedSprite2D" parent="Trees" unique_id=247225586]
+position = Vector2(1014, 103)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree18" type="AnimatedSprite2D" parent="Trees" unique_id=1200486125]
+position = Vector2(932, 216)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree19" type="AnimatedSprite2D" parent="Trees" unique_id=761993395]
+position = Vector2(163, 283)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree20" type="AnimatedSprite2D" parent="Trees" unique_id=1201837020]
+position = Vector2(247, 196)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree21" type="AnimatedSprite2D" parent="Trees" unique_id=1043160863]
+position = Vector2(201, 446)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
+
+[node name="Tree22" type="AnimatedSprite2D" parent="Trees" unique_id=2012828581]
+position = Vector2(85, 472)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_fx7bn")
+autoplay = "default"
