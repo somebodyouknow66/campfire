@@ -6,7 +6,6 @@
 
 [sub_resource type="BTAction" id="BTAction_g8rx6"]
 script = ExtResource("1_rk12q")
-marker_path = NodePath("CampfireIdle")
 target_position = Vector2(692, 267)
 
 [sub_resource type="BTWait" id="BTWait_xd7e8"]

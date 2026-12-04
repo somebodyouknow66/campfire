@@ -1,12 +1,8 @@
 extends BTAction
 
-@export var marker_path: NodePath
+
 @export var target_position: Vector2
 func _enter() -> void:
-	var marker = scene_root.get_node_or_null(marker_path)
-	
-	if marker == null: 
-		return 
 		
 	agent.move_to(target_position)
 

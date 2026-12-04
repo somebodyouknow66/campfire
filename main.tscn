@@ -338,7 +338,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 3.0
+"speed": 5.0
 }]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_fx7bn"]
@@ -383,7 +383,7 @@ position = Vector2(78, 355)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_fx7bn")
 autoplay = "default"
-frame_progress = 0.9539442
+frame_progress = 0.6246689
 
 [node name="Tree2" type="AnimatedSprite2D" parent="Trees" unique_id=1164112661]
 position = Vector2(157, 556)

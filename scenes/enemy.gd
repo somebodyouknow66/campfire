@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var agent: NavigationAgent2D = $NavigationAgent2D
 @onready var character: AnimatedSprite2D = $AnimatedSprite2D
 @onready var trust_bar: ProgressBar = $TrustBar
+@onready var trust_timer: Timer = $TrustTimer
 
 @export var trust: float = 100.0 
 @export var trust_loss: float = 5.0
@@ -103,6 +104,11 @@ func _on_speech_detection_body_exited(body: Node2D) -> void:
 func set_in_player_view(view: bool) -> void:
 	in_player_view = view 
 	
+	if view: 
+		trust_timer.start()
+	if not view:
+		trust_timer.stop()
+	
 
 		
 func _process(delta: float) -> void:
@@ -111,9 +117,13 @@ func _process(delta: float) -> void:
 		var layout = Dialogic.start("enemy_speech")
 		layout.register_character(load("res://characters/enemy.dch"), $SpeechBubble )
 	trust_bar.value = trust
-	if in_player_view:
+	if in_player_view and trust_timer.is_stopped():
 		trust -= trust_loss * delta
 	if trust <= 0.0:
 		print("trust broken dammit")
 		queue_free()
 	
+
+
+func _on_trust_timer_timeout() -> void:
+	trust_timer.stop()

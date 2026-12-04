@@ -257,7 +257,6 @@ bg_color = Color(0.3482221, 0.62135625, 0.87847185, 1)
 [node name="enemy" type="CharacterBody2D" unique_id=1952205704 groups=["enemy"]]
 position = Vector2(-1, 1)
 script = ExtResource("1_4ra3w")
-marker = NodePath("CampfireIdle")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1871294437]
 texture_filter = 1
@@ -273,9 +272,6 @@ shape = SubResource("RectangleShape2D_6gfmi")
 debug_color = Color(0.99619883, 0, 0.19988388, 0.41960785)
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=255496056]
-
-[node name="CampfireIdle" type="Marker2D" parent="." unique_id=949797094]
-position = Vector2(616, 304)
 
 [node name="BTPlayer" type="BTPlayer" parent="." unique_id=1766175779]
 behavior_tree = ExtResource("4_5uy6h")
@@ -300,5 +296,9 @@ theme_override_styles/background = SubResource("StyleBoxFlat_fx7bn")
 value = 100.0
 show_percentage = false
 
+[node name="TrustTimer" type="Timer" parent="." unique_id=891134132]
+wait_time = 12.0
+
 [connection signal="body_entered" from="SpeechDetection" to="." method="_on_speech_detection_body_entered"]
 [connection signal="body_exited" from="SpeechDetection" to="." method="_on_speech_detection_body_exited"]
+[connection signal="timeout" from="TrustTimer" to="." method="_on_trust_timer_timeout"]
