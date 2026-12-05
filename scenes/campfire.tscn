@@ -106,20 +106,20 @@ animations = [{
 "speed": 6.0
 }]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_fx7bn"]
+radius = 22.561028
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yfrnb"]
 bg_color = Color(0.6, 0.6, 0.6, 0.7254902)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h5rmr"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8pk5p"]
 bg_color = Color(0.9490196, 0.5176471, 0, 0.84313726)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_fx7bn"]
-radius = 22.561028
-
-[node name="Campfire" type="Area2D" unique_id=742226791]
+[node name="Campfire" type="Area2D" unique_id=742226791 groups=["campfire"]]
 position = Vector2(3, 6)
 script = ExtResource("1_yfrnb")
 
@@ -138,17 +138,17 @@ sprite_frames = SubResource("SpriteFrames_73d8c")
 autoplay = "default"
 frame_progress = 0.9019737
 
-[node name="CampfireIntensity" type="ProgressBar" parent="." unique_id=726695358]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=350514526]
+position = Vector2(638, 261)
+shape = SubResource("CircleShape2D_fx7bn")
+
+[node name="CampfireIntensity" type="ProgressBar" parent="." unique_id=191609410 groups=["campfire_intensity"]]
 offset_left = 616.0
 offset_top = 213.0
 offset_right = 663.0
 offset_bottom = 230.0
 theme_override_fonts/font = ExtResource("3_m6xh0")
 theme_override_font_sizes/font_size = 9
-theme_override_styles/background = SubResource("StyleBoxFlat_7mycd")
-theme_override_styles/fill = SubResource("StyleBoxFlat_h5rmr")
-value = 100.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=350514526]
-position = Vector2(638, 261)
-shape = SubResource("CircleShape2D_fx7bn")
+theme_override_styles/background = SubResource("StyleBoxFlat_yfrnb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8pk5p")
+value = 25.0

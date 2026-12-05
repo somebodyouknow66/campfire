@@ -88,6 +88,8 @@ enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/godo
 
 player=""
 enemy=""
+campfire_intensity=""
+campfire=""
 
 [input]
 

@@ -261,6 +261,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
 [node name="TrustView" type="Area2D" parent="Camera2D" unique_id=760242512]
+visible = false
 position = Vector2(-164, -211)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/TrustView" unique_id=1561946205]
