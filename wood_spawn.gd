@@ -11,14 +11,6 @@ func _process(delta: float) -> void:
 	pass
 
 func spawn_wood() -> void:
-	if wood == null:
-		print("ERROR: Wood scene not assigned")
-		return
-
-	if spawn_points.is_empty():
-		print("ERROR: No spawn points assigned")
-		return
-	
 	var new_wood = wood.instantiate()
 	var spawn_point = spawn_points.pick_random()
 	

@@ -17,12 +17,14 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+GameManager="*uid://dxs7dpi8iqoem"
 Dialogic="*uid://ds2q0uclmolvu"
 
 [dialogic]
 
 directories/dch_directory={
-"enemy": "res://characters/enemy.dch"
+"enemy": "res://characters/enemy.dch",
+"friend": "res://characters/friend.dch"
 }
 directories/dtl_directory={
 "death": "res://timelines/death.dtl",

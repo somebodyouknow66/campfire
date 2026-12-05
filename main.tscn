@@ -8,9 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://dw0nknaptj21s" path="res://scenes/campfire.tscn" id="3_272bh"]
 [ext_resource type="FontFile" uid="uid://dmfbcknud6ex8" path="res://Bytesized-Regular.ttf" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cd6g51prkp71w" path="res://scenes/enemy.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://cgmwy4d8eum80" path="res://wood.tscn" id="7_w48qg"]
 [ext_resource type="Script" uid="uid://cccj1fixvi3k8" path="res://assets.gd" id="7_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://ds6lrxegrlhxa" path="res://scenes/friend.tscn" id="8_5vw27"]
-[ext_resource type="PackedScene" uid="uid://drvno57wrx8ue" path="res://scenes/wood.tscn" id="8_w48qg"]
 [ext_resource type="Script" uid="uid://ciu6j30gir2fi" path="res://wood_spawn.gd" id="9_vivmo"]
 [ext_resource type="Texture2D" uid="uid://lvc15y854cs1" path="res://assets/tree.png" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://ckm5t1l0jym07" path="res://scenes/cow.tscn" id="11_efxa6"]
@@ -382,8 +382,8 @@ tile_set = SubResource("TileSet_fx7bn")
 [node name="Assets" type="Node2D" parent="." unique_id=1945858825]
 script = ExtResource("7_ycdy4")
 
-[node name="Wood" parent="Assets" unique_id=528008636 instance=ExtResource("8_w48qg")]
-position = Vector2(22, 15)
+[node name="Wood" parent="Assets" unique_id=74486336 instance=ExtResource("7_w48qg")]
+position = Vector2(427, 266)
 
 [node name="Trees" type="Node2D" parent="." unique_id=539599568]
 
@@ -626,7 +626,7 @@ autostart = true
 
 [node name="WoodSpawn" type="Node2D" parent="." unique_id=1356027132 node_paths=PackedStringArray("spawn_points")]
 script = ExtResource("9_vivmo")
-wood = ExtResource("8_w48qg")
+wood = ExtResource("7_w48qg")
 spawn_points = [NodePath("Marker2D2"), NodePath("Marker2D2"), NodePath("Marker2D3"), NodePath("Marker2D4"), NodePath("Marker2D5")]
 
 [node name="Marker2D" type="Marker2D" parent="WoodSpawn" unique_id=1002364114]
@@ -646,3 +646,5 @@ position = Vector2(559, 392)
 
 [connection signal="body_entered" from="Assets/Wood" to="Assets" method="_on_wood_body_entered"]
 [connection signal="body_entered" from="Assets/Wood" to="Campfire" method="_on_wood_body_entered"]
+
+[editable path="Assets/Wood"]

@@ -5,7 +5,7 @@ var intensity = 25.0
 var wood = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	GameManager.wood_collected.connect(_on_wood_collected)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -16,10 +16,9 @@ func _process(delta: float) -> void:
 
 
 
-func _on_wood_body_entered(body: Node2D) -> void:
-	
-	if body.is_in_group("player"):
-		wood += 1
+func _on_wood_collected() -> void:
 		intensity += 10.0
+		print("campfire knows")
+		print(campfire_intensity.value)
 		print(wood)
 		

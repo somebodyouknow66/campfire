@@ -12,5 +12,6 @@ func _process(delta: float) -> void:
 
 
 func _on_wood_body_entered(body: Node2D) -> void:
-	queue_free()
-	print("collected")
+	if body.is_in_group("player"):
+		queue_free()
+		print("collected")
