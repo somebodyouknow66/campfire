@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cpblywt8qkn4s"]
+
+[ext_resource type="Script" uid="uid://bxxk02n473qww" path="res://health_bottle.gd" id="1_4t3mu"]
+[ext_resource type="Texture2D" uid="uid://bmgld41v020r" path="res://assets/health bottle.png" id="1_573jp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fx7bn"]
+radius = 33.01515
+
+[node name="HealthBottle" type="Area2D" unique_id=1438868627]
+script = ExtResource("1_4t3mu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=775483745]
+texture = ExtResource("1_573jp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=961015954]
+shape = SubResource("CircleShape2D_fx7bn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -58,7 +58,7 @@ func _physics_process(delta):
 
 
 func _on_trust_view_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemy"):
+	if body.is_in_group("enemy") or body.is_in_group("friend"):
 		body.set_in_player_view(true)
 		print("trusting")
 		
@@ -66,6 +66,6 @@ func _on_trust_view_body_entered(body: Node2D) -> void:
 
 
 func _on_trust_view_body_exited(body: Node2D) -> void:
-	if body.is_in_group("enemy"):
+	if body.is_in_group("enemy") or body.is_in_group("friend"):
 		body.set_in_player_view(false)
 		print("debuggin like srsly some nonsense for debugging sakes")

@@ -10,6 +10,7 @@ var mob: Node2D = null
 
 func _ready() -> void:
 	timer.timeout.connect(spawn_timeout)
+	GameManager.health_bar = $UI/Panel/HealthBar
 
 func spawn_timeout():
 	if is_instance_valid(mob):

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://p227o5fs61r" path="res://scenes/enemy.gd" id="1_4ra3w"]
 [ext_resource type="Texture2D" uid="uid://bolv2jho0kjf6" path="res://assets/enemy idle.png" id="2_c4w8v"]
+[ext_resource type="PackedScene" uid="uid://cpblywt8qkn4s" path="res://health_bottle.tscn" id="2_nenq2"]
 [ext_resource type="Texture2D" uid="uid://g745niuxiu7w" path="res://assets/16x32 Idle (1) (1).png" id="3_xwavj"]
 [ext_resource type="BehaviorTree" uid="uid://k273hhktopsg" path="res://ai/trees/BTMoveToMarker.tres" id="4_5uy6h"]
 [ext_resource type="Texture2D" uid="uid://blr87g6j1fx3w" path="res://assets/Running (1).png" id="4_c4w8v"]
@@ -257,6 +258,8 @@ bg_color = Color(0.3482221, 0.62135625, 0.87847185, 1)
 [node name="enemy" type="CharacterBody2D" unique_id=1952205704 groups=["enemy"]]
 position = Vector2(-1, 1)
 script = ExtResource("1_4ra3w")
+marker = NodePath("BottleSpawn")
+health_bottle = ExtResource("2_nenq2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1871294437]
 texture_filter = 1
@@ -299,6 +302,14 @@ show_percentage = false
 [node name="TrustTimer" type="Timer" parent="." unique_id=891134132]
 wait_time = 12.0
 
+[node name="SabotageTimer" type="Timer" parent="." unique_id=1686242596]
+wait_time = 5.0
+one_shot = true
+
+[node name="BottleSpawn" type="Marker2D" parent="." unique_id=1292834062]
+position = Vector2(64, 59)
+
 [connection signal="body_entered" from="SpeechDetection" to="." method="_on_speech_detection_body_entered"]
 [connection signal="body_exited" from="SpeechDetection" to="." method="_on_speech_detection_body_exited"]
 [connection signal="timeout" from="TrustTimer" to="." method="_on_trust_timer_timeout"]
+[connection signal="timeout" from="SabotageTimer" to="." method="_on_sabotage_timer_timeout"]

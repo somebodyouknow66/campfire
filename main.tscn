@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://ds6lrxegrlhxa" path="res://scenes/friend.tscn" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://ciu6j30gir2fi" path="res://wood_spawn.gd" id="9_vivmo"]
 [ext_resource type="Texture2D" uid="uid://lvc15y854cs1" path="res://assets/tree.png" id="11_dg77c"]
-[ext_resource type="PackedScene" uid="uid://ckm5t1l0jym07" path="res://scenes/cow.tscn" id="11_efxa6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l273x"]
 shader = ExtResource("1_7mycd")
@@ -385,6 +384,9 @@ script = ExtResource("7_ycdy4")
 [node name="Wood" parent="Assets" unique_id=74486336 instance=ExtResource("7_w48qg")]
 position = Vector2(427, 266)
 
+[node name="CollisionShape2D" parent="Assets/Wood" index="1" unique_id=518058104]
+position = Vector2(6, 10)
+
 [node name="Trees" type="Node2D" parent="." unique_id=539599568]
 
 [node name="Tree" type="AnimatedSprite2D" parent="Trees" unique_id=643626954]
@@ -566,9 +568,6 @@ position = Vector2(28, 17)
 [node name="Player" parent="." unique_id=1105594685 instance=ExtResource("2_0xm2m")]
 position = Vector2(437, 41)
 
-[node name="cow" parent="." unique_id=851760536 instance=ExtResource("11_efxa6")]
-position = Vector2(662, 330)
-
 [node name="UI" type="CanvasLayer" parent="." unique_id=1225621262]
 script = ExtResource("3_1bvp3")
 
@@ -630,21 +629,25 @@ wood = ExtResource("7_w48qg")
 spawn_points = [NodePath("Marker2D2"), NodePath("Marker2D2"), NodePath("Marker2D3"), NodePath("Marker2D4"), NodePath("Marker2D5")]
 
 [node name="Marker2D" type="Marker2D" parent="WoodSpawn" unique_id=1002364114]
-position = Vector2(811, 249)
+position = Vector2(993, 265)
 
 [node name="Marker2D2" type="Marker2D" parent="WoodSpawn" unique_id=1153877097]
-position = Vector2(480, 223)
+position = Vector2(185, 139)
 
 [node name="Marker2D3" type="Marker2D" parent="WoodSpawn" unique_id=548354612]
-position = Vector2(436, 360)
+position = Vector2(400, 589)
 
 [node name="Marker2D4" type="Marker2D" parent="WoodSpawn" unique_id=301025390]
-position = Vector2(825, 323)
+position = Vector2(1106, 537)
 
 [node name="Marker2D5" type="Marker2D" parent="WoodSpawn" unique_id=845329774]
-position = Vector2(559, 392)
+position = Vector2(662, 584)
+
+[node name="Timer" type="Timer" parent="WoodSpawn" unique_id=301095763]
+wait_time = 2.0
 
 [connection signal="body_entered" from="Assets/Wood" to="Assets" method="_on_wood_body_entered"]
 [connection signal="body_entered" from="Assets/Wood" to="Campfire" method="_on_wood_body_entered"]
+[connection signal="timeout" from="WoodSpawn/Timer" to="WoodSpawn" method="_on_timer_timeout"]
 
 [editable path="Assets/Wood"]

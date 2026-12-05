@@ -1,5 +1,5 @@
 extends CanvasLayer
-var health = 100.0
+
 
 @onready var health_bar: ProgressBar = $Panel/HealthBar
 
@@ -10,8 +10,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	health -= 0.1 * delta
-	health = max(health, 0.0)
+	GameManager.health -= 0.1 * delta
+	GameManager.health = max(GameManager.health, 0.0)
 	
-	health_bar.value = snappedf(health, 0.1)
+	health_bar.value = snappedf(GameManager.health, 0.1)
  

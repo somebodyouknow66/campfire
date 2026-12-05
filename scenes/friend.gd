@@ -1,11 +1,15 @@
 extends CharacterBody2D
 
 @export var speed: float =  100.0
-@export var marker: NodePath
 @onready var agent: NavigationAgent2D = $NavigationAgent2D
 @onready var character: AnimatedSprite2D = $AnimatedSprite2D
 @onready var trust_bar: ProgressBar = $TrustBar
 @onready var trust_timer: Timer = $TrustTimer
+@onready var health_timer: Timer = $HealthTimer
+@export var health_bottle: PackedScene 
+@onready var bottle_spawn: Marker2D = $BottleSpawn
+
+
 
 @export var trust: float = 100.0 
 @export var trust_loss: float = 5.0
@@ -107,8 +111,10 @@ func set_in_player_view(view: bool) -> void:
 	
 	if view: 
 		trust_timer.start()
+		health_timer.stop()
 	if not view:
 		trust_timer.stop()
+		health_timer.start()
 	
 
 		
@@ -118,6 +124,7 @@ func _process(delta: float) -> void:
 		var layout = Dialogic.start("enemy_speech")
 		layout.register_character(load("res://characters/friend.dch"), $SpeechBubble )
 	trust_bar.value = trust
+	
 	if in_player_view and trust_timer.is_stopped():
 		trust -= trust_loss * delta
 	if trust <= 0.0:
@@ -126,5 +133,21 @@ func _process(delta: float) -> void:
 	
 
 
+func spawn_health() -> void:
+	var new_health = health_bottle.instantiate()
+	var spawn_point = bottle_spawn
+	
+	add_child(new_health)
+	new_health.global_position = spawn_point.global_position
+
+
+
+
+
 func _on_trust_timer_timeout() -> void:
 	trust_timer.stop()
+
+
+func _on_health_timer_timeout() -> void:
+	spawn_health()
+	

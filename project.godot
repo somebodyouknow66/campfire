@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="campfire"
-run/main_scene="res://main.tscn"
+run/main_scene="uid://l75cdvbtpvqa"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -92,6 +92,7 @@ player=""
 enemy=""
 campfire_intensity=""
 campfire=""
+friend=""
 
 [input]
 

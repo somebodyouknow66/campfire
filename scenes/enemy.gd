@@ -6,6 +6,9 @@ extends CharacterBody2D
 @onready var character: AnimatedSprite2D = $AnimatedSprite2D
 @onready var trust_bar: ProgressBar = $TrustBar
 @onready var trust_timer: Timer = $TrustTimer
+@onready var sabotage_timer: Timer = $SabotageTimer
+@export var health_bottle: PackedScene 
+@onready var bottle_spawn: Marker2D = $BottleSpawn
 
 @export var trust: float = 100.0 
 @export var trust_loss: float = 5.0
@@ -106,8 +109,10 @@ func set_in_player_view(view: bool) -> void:
 	
 	if view: 
 		trust_timer.start()
+		sabotage_timer.stop()
 	if not view:
 		trust_timer.stop()
+		sabotage_timer.start()
 	
 
 		
@@ -124,6 +129,22 @@ func _process(delta: float) -> void:
 		queue_free()
 	
 
+func spawn_health() -> void:
+	var new_health = health_bottle.instantiate()
+	var spawn_point = bottle_spawn
+	
+	add_child(new_health)
+	new_health.global_position = spawn_point.global_position
+
 
 func _on_trust_timer_timeout() -> void:
 	trust_timer.stop()
+	
+	
+
+func _on_sabotage_timer_timeout() -> void:
+	var choice = randi_range(0, 1)
+	if choice == 0:
+		spawn_health()
+	else:
+		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
